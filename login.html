@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Tracker – Login</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,#5b4fcf,#3f2fb2);display:flex;align-items:center;justify-content:center;padding:24px;}
+.wrap{display:flex;width:min(920px,100%);min-height:540px;border-radius:32px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.22);background:#fff}
+.left{flex:0 0 38%;background:linear-gradient(150deg,#4a3fbf 0%,#6c5fe6 45%,#9b8af8 100%);display:flex;flex-direction:column;padding:28px 24px;position:relative;overflow:hidden}
+.blob1{position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,.1);top:-160px;right:-160px;pointer-events:none}
+.blob2{position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.07);bottom:-100px;left:-100px;pointer-events:none}
+.blob3{position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06);bottom:160px;right:-40px;pointer-events:none}
+.left-inner{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+.book-icon{width:70px;height:70px;border-radius:20px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.badge{display:inline-flex;align-items:center;gap:8px;color:#d4fef0;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;margin-top:auto;margin-bottom:36px;align-self:flex-start}
+.dot{width:8px;height:8px;border-radius:50%;background:#5eead4;animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+.left-title{font-size:38px;font-weight:800;color:#fff;line-height:1.12;margin:26px 0 14px 0;text-shadow:0 2px 12px rgba(0,0,0,.18);}
+.left-desc{font-size:13.8px;color:rgba(255,255,255,.94);line-height:1.72;flex:1;font-weight:500}
+.left-footer{font-size:12.5px;color:rgba(255,255,255,.65);padding-top:28px;margin-top:auto;font-weight:500}
+.right{flex:1;background:#fff;display:flex;flex-direction:column;justify-content:center;padding:26px 28px;overflow-y:auto}
+.brand-pill{display:inline-flex;align-items:center;gap:8px;background:#eeecff;border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:700;color:#4535b8;margin-bottom:22px;align-self:flex-start}
+.right h2{font-size:28px;font-weight:800;color:#0d0d0d;margin-bottom:7px}
+.switch-text{font-size:14px;color:#666;margin-bottom:22px;font-weight:500}
+.switch-text a{color:#4535b8;font-weight:700;text-decoration:none}
+.tabs{display:flex;background:#ececf5;border-radius:14px;padding:5px;margin-bottom:26px}
+.tabs button{flex:1;padding:11px;border:none;background:transparent;color:#888;border-radius:10px;cursor:pointer;font-size:14.5px;font-weight:700;font-family:inherit;transition:.2s}
+.tabs button.active{background:#fff;color:#1a1a2e;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.field-wrap{margin-bottom:16px}
+.field-label{font-size:13px;font-weight:700;color:#3a3a5c;margin-bottom:6px;display:block;letter-spacing:.2px}
+.field{display:flex;align-items:center;height:50px;background:#f4f4fb;border:2px solid #ddddf0;border-radius:13px;transition:.2s;overflow:hidden}
+.field:focus-within{border-color:#5b4fcf;background:#fff;box-shadow:0 0 0 4px rgba(91,79,207,.1)}
+.field .l-ic{flex:0 0 46px;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:15px;pointer-events:none}
+.field input{flex:1;height:100%;background:transparent;border:none;outline:none;font-size:14.5px;color:#111;font-family:inherit;font-weight:500;padding:0;min-width:0}
+.field input::placeholder{color:#bbb;font-weight:400}
+.field .eye{flex:0 0 46px;height:100%;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;color:#aaa;font-size:17px;transition:.15s}
+.field .eye:hover{color:#5b4fcf;background:rgba(91,79,207,.07)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;margin-top:4px}
+.remember{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#444;cursor:pointer;font-weight:600}
+.remember input[type=checkbox]{width:16px;height:16px;accent-color:#5b4fcf;cursor:pointer}
+.forgot{font-size:13.5px;color:#4535b8;font-weight:700;text-decoration:none;cursor:pointer}
+.btn-main{width:100%;padding:16px;background:linear-gradient(135deg,#5b4fcf,#8b7ef8);border:none;border-radius:13px;color:#fff;font-size:15.5px;font-weight:800;font-family:inherit;cursor:pointer;letter-spacing:.3px;box-shadow:0 8px 24px rgba(91,79,207,.38);transition:.2s}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(91,79,207,.52)}
+.divider{display:flex;align-items:center;gap:14px;margin:20px 0;color:#bbb;font-size:13px;font-weight:600}
+.divider::before,.divider::after{content:'';flex:1;height:1.5px;background:#eee}
+.btn-social{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;padding:14px;background:#fff;border:2px solid #e0e0f0;border-radius:13px;font-size:14.5px;font-weight:700;color:#222;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-social:hover{background:#f5f5ff;border-color:#b0b0e0}
+.terms{text-align:center;font-size:12.5px;color:#999;margin-top:20px;font-weight:500}
+.terms a{color:#4535b8;text-decoration:none;font-weight:700}
+.form-panel{display:none}
+.form-panel.active{display:block}
+.toast{position:fixed;bottom:20px;right:20px;background:#333;color:#fff;padding:14px 20px;border-radius:8px;font-size:14px;z-index:1000;display:none;opacity:0;transition:.3s}
+.toast.show{display:block;opacity:1}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body id="loginPage">
+<div class="wrap">
+  <div class="left">
+    <div class="blob1"></div><div class="blob2"></div><div class="blob3"></div>
+    <div class="left-inner">
+      <div class="book-icon"><svg width="36" height="36" viewBox="0 0 64 64" fill="none"><path d="M32 12C32 12 18 10 10 14C8 15 8 17 8 17L8 52C8 52 8 54 10 53C18 49 32 52 32 52Z" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 12C32 12 46 10 54 14C56 15 56 17 56 17L56 52C56 52 56 54 54 53C46 49 32 52 32 52Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linejoin="round"/><line x1="32" y1="12" x2="32" y2="52" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="15" y1="26" x2="28" y2="24" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/><line x1="15" y1="32" x2="28" y2="30" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/><line x1="15" y1="38" x2="28" y2="37" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/><line x1="49" y1="26" x2="36" y2="24" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/><line x1="49" y1="32" x2="36" y2="30" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/><line x1="49" y1="38" x2="36" y2="37" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/><g transform="translate(47,11)"><line x1="0" y1="-5" x2="0" y2="5" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="-5" y1="0" x2="5" y2="0" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="-3.5" y1="-3.5" x2="3.5" y2="3.5" stroke="rgba(255,255,255,.6)" stroke-width="1" stroke-linecap="round"/><line x1="3.5" y1="-3.5" x2="-3.5" y2="3.5" stroke="rgba(255,255,255,.6)" stroke-width="1" stroke-linecap="round"/></g></svg></div>
+      <div class="left-title">Hello,<br>Study Tracker</div>
+      <div class="left-desc">Skip repetitive study planning and stay focused with smart session logging, goal tracking, and quick progress insights.</div>
+      <div class="left-footer">© 2026 Study Tracker</div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="brand-pill"><svg width="14" height="14" viewBox="0 0 64 64" fill="none"><path d="M32 12C32 12 18 10 10 14C8 15 8 17 8 17L8 52C8 52 8 54 10 53C18 49 32 52 32 52Z" fill="#4535b8" opacity=".8"/><path d="M32 12C32 12 46 10 54 14C56 15 56 17 56 17L56 52C56 52 56 54 54 53C46 49 32 52 32 52Z" fill="#4535b8" opacity=".4"/><line x1="32" y1="12" x2="32" y2="52" stroke="#4535b8" stroke-width="3.5" stroke-linecap="round"/></svg>Study Tracker</div>
+    <h2>Welcome Back!</h2>
+    <p class="switch-text" id="switchText">Don't have an account? <a href="#" onclick="switchTab('register');return false">Create a new account now</a></p>
+    <div class="tabs">
+      <button id="tabLogin" class="active" onclick="switchTab('login')">Login</button>
+      <button id="tabRegister" onclick="switchTab('register')">Register</button>
+    </div>
+    <div id="loginForm" class="form-panel active">
+      <div class="field-wrap"><label class="field-label">Email Address</label><div class="field"><span class="l-ic"><i class="fas fa-envelope"></i></span><input type="email" id="loginEmail" placeholder="you@example.com"></div></div>
+      <div class="field-wrap"><label class="field-label">Password</label><div class="field"><span class="l-ic"><i class="fas fa-lock"></i></span><input type="password" id="loginPassword" placeholder="Enter your password"><button class="eye" type="button" onclick="togglePw('loginPassword',this)" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div></div>
+      <div class="row"><label class="remember"><input type="checkbox"> Remember me</label><a href="#" class="forgot" onclick="forgotPassword(event)">Forgot password?</a></div>
+      <button class="btn-main" onclick="login()">Login</button>
+      <div class="divider">or continue with</div>
+      <button class="btn-social" type="button" onclick="googleLogin()"><svg width="19" height="19" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button>
+    </div>
+    <div id="registerForm" class="form-panel">
+      <div class="field-wrap"><label class="field-label">Full Name</label><div class="field"><span class="l-ic"><i class="fas fa-user"></i></span><input type="text" id="regName" placeholder="Your full name"></div></div>
+      <div class="field-wrap"><label class="field-label">Email Address</label><div class="field"><span class="l-ic"><i class="fas fa-envelope"></i></span><input type="email" id="regEmail" placeholder="you@example.com"></div></div>
+      <div class="field-wrap"><label class="field-label">Password</label><div class="field"><span class="l-ic"><i class="fas fa-lock"></i></span><input type="password" id="regPassword" placeholder="Create a password"><button class="eye" type="button" onclick="togglePw('regPassword',this)" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div></div>
+      <div class="field-wrap"><label class="field-label">Confirm Password</label><div class="field"><span class="l-ic"><i class="fas fa-lock"></i></span><input type="password" id="regConfirm" placeholder="Repeat your password"><button class="eye" type="button" onclick="togglePw('regConfirm',this)" aria-label="Toggle password"><i class="fas fa-eye"></i></button></div></div>
+      <button class="btn-main" onclick="register()">Create Free Account →</button>
+      <div class="divider">or continue with</div>
+      <button class="btn-social" type="button" onclick="googleLogin()"><svg width="19" height="19" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button>
+    </div>
+    <p class="terms">By continuing, you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
+
+
