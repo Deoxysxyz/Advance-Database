@@ -1,0 +1,1372 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Habit Tracker</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Background Effects -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="grid-overlay"></div>
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+
+    <!-- LOGIN PAGE is now a standalone page in login.html -->
+
+    <!-- DASHBOARD WITH SIDEBAR -->
+    <div class="shell" id="dashboardPage" style="display: none">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </div>
+          <div class="brand-text">Study Tracker</div>
+        </div>
+
+        <nav class="nav">
+          <div class="nav-section-label">Main</div>
+
+          <button class="nav-item active" onclick="navigate('dashboard', this)">
+            <div class="ni-icon">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--purple-xl)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </div>
+            Dashboard
+          </button>
+
+          <button class="nav-item" onclick="navigate('sessions', this)">
+            <div class="ni-icon">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            Study Sessions
+          </button>
+
+          <button class="nav-item" onclick="navigate('goals', this)">
+            <div class="ni-icon">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
+            Goals
+          </button>
+
+          <button class="nav-item" onclick="navigate('reports', this)">
+            <div class="ni-icon">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </div>
+            Reports
+          </button>
+
+          <button class="nav-item" onclick="navigate('notes', this)">
+            <div class="ni-icon">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+            </div>
+            Notes
+          </button>
+
+          <button class="nav-item" onclick="navigate('subjects', this)">
+            <div class="ni-icon">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path
+                  d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                />
+              </svg>
+            </div>
+            Subjects
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-row">
+            <div class="avatar">S</div>
+            <div>
+              <div class="user-name" id="userNameProfile">Student</div>
+              <div class="user-role">User</div>
+            </div>
+          </div>
+          <button class="btn-logout" onclick="logout()">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="topbar" id="topbar">
+          <div class="topbar-left">
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-sub">
+              Welcome back, <span id="userName">Student</span>! Here's your
+              study overview.
+            </p>
+          </div>
+          <div class="topbar-right">
+            <button class="topbar-btn notif-btn" onclick="openModal('notifications')" id="notifBtn">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span class="notif-badge" id="notifBadge">3</span>
+              <span class="notif-dot pulse"></span>
+            </button>
+            <button class="topbar-btn" onclick="openModal('settings')">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="page-dashboard" class="page active">
+          <div>
+            <div class="section-row">
+              <span class="section-title">Overview</span
+              ><span class="link-btn" onclick="navigateToPage('reports')">This Week ▾</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card s-time">
+                <div class="stat-head">
+                  <div class="stat-icon">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                  </div>
+                  <span class="stat-label">Total Study Time</span>
+                </div>
+                <div class="stat-val" id="totalTime">12.5</div>
+                <div class="stat-sub">hrs accumulated</div>
+              </div>
+              <div class="stat-card s-today">
+                <div class="stat-head">
+                  <div class="stat-icon">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                      <circle cx="12" cy="16" r="1.5" fill="currentColor" />
+                    </svg>
+                  </div>
+                  <span class="stat-label">Today</span>
+                </div>
+                <div class="stat-val" id="todayTime">2</div>
+                <div class="stat-sub">hrs studied today</div>
+              </div>
+              <div class="stat-card s-goal">
+                <div class="stat-head">
+                  <div class="stat-icon">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <circle cx="12" cy="12" r="6" />
+                      <circle cx="12" cy="12" r="2" />
+                    </svg>
+                  </div>
+                  <span class="stat-label">Weekly Goal</span>
+                </div>
+                <div class="stat-val" id="goalTime">20</div>
+                <div class="stat-sub">hrs / week target</div>
+                <div class="mini-bar">
+                  <div
+                    class="mini-bar-fill"
+                    style="
+                      width: 62%;
+                      background: linear-gradient(90deg, var(--green), #97e8cc);
+                    "
+                  ></div>
+                </div>
+              </div>
+              <div class="stat-card s-streak">
+                <div class="stat-head">
+                  <div class="stat-icon">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M8.5 14.5A2.5 2.5 0 0 0 11 17c.55 0 1.05-.2 1.44-.52"
+                      />
+                      <path
+                        d="M12 22c4.97 0 9-4.03 9-9 0-2.87-1.35-5.43-3.45-7.07-.5-.39-1.25-.08-1.32.56-.12 1.09-.8 2.08-1.93 2.51C13.1 9.55 12 8.29 12 6.85V5.26a1 1 0 0 0-1.42-.91C8.19 5.38 6 8.37 6 12c0 2.34.9 4.47 2.36 6.06"
+                      />
+                    </svg>
+                  </div>
+                  <span class="stat-label">Streak</span>
+                </div>
+                <div class="stat-val" id="streak">5</div>
+                <div class="stat-sub">days in a row</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2fr-1fr">
+            <div class="card">
+              <div class="section-row">
+                <span class="card-title card-title--no-margin"
+                  >Recent Activity</span
+                >
+                <span class="link-btn" onclick="navigateToPage('sessions')">See all →</span>
+              </div>
+              <div class="activity-list" id="activityList"></div>
+            </div>
+            <div class="card">
+              <div class="card-title">This Week</div>
+              <div class="week-chart">
+                <div class="week-bar-wrap">
+                  <div class="week-bar-bg">
+                    <div
+                      class="week-bar-fill"
+                      style="
+                        height: 40%;
+                        background: linear-gradient(
+                          0deg,
+                          var(--purple),
+                          var(--purple-xl)
+                        );
+                      "
+                    ></div>
+                  </div>
+                  <div class="week-day">Mon</div>
+                </div>
+                <div class="week-bar-wrap">
+                  <div class="week-bar-bg">
+                    <div
+                      class="week-bar-fill"
+                      style="
+                        height: 75%;
+                        background: linear-gradient(
+                          0deg,
+                          var(--purple),
+                          var(--purple-xl)
+                        );
+                      "
+                    ></div>
+                  </div>
+                  <div class="week-day">Tue</div>
+                </div>
+                <div class="week-bar-wrap">
+                  <div class="week-bar-bg">
+                    <div
+                      class="week-bar-fill"
+                      style="
+                        height: 55%;
+                        background: linear-gradient(
+                          0deg,
+                          var(--purple),
+                          var(--purple-xl)
+                        );
+                      "
+                    ></div>
+                  </div>
+                  <div class="week-day">Wed</div>
+                </div>
+                <div class="week-bar-wrap">
+                  <div class="week-bar-bg">
+                    <div
+                      class="week-bar-fill"
+                      style="
+                        height: 90%;
+                        background: linear-gradient(
+                          0deg,
+                          var(--purple),
+                          var(--purple-xl)
+                        );
+                      "
+                    ></div>
+                  </div>
+                  <div class="week-day">Thu</div>
+                </div>
+                <div class="week-bar-wrap today">
+                  <div class="week-bar-bg">
+                    <div
+                      class="week-bar-fill"
+                      style="
+                        height: 30%;
+                        background: linear-gradient(0deg, var(--blue), #7bd4f8);
+                      "
+                    ></div>
+                  </div>
+                  <div class="week-day">Today</div>
+                </div>
+                <div class="week-bar-wrap">
+                  <div class="week-bar-bg">
+                    <div class="week-bar-fill" style="height: 0%"></div>
+                  </div>
+                  <div class="week-day">Sat</div>
+                </div>
+                <div class="week-bar-wrap">
+                  <div class="week-bar-bg">
+                    <div class="week-bar-fill" style="height: 0%"></div>
+                  </div>
+                  <div class="week-day">Sun</div>
+                </div>
+              </div>
+              <div class="week-summary">
+                <div class="flex-between text-small">
+                  <span style="color: var(--muted)">Best day</span
+                  ><span style="font-weight: 600">Thursday · 3h</span>
+                </div>
+                <div class="flex-between text-small">
+                  <span style="color: var(--muted)">Weekly total</span
+                  ><span style="font-weight: 600; color: var(--green)"
+                    >12.5 / 20 hrs</span
+                  >
+                </div>
+                <div class="mini-bar mini-bar--tight">
+                  <div class="mini-bar-fill mini-bar-fill--green" style="width: 62%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card" id="transcriptPreviewCard" style="display: none;">
+            <div class="section-row">
+              <span class="card-title card-title--no-margin">Last Downloaded Transcript</span>
+              <button class="link-btn" type="button" onclick="hideTranscriptPreview()">Hide</button>
+            </div>
+            <pre id="transcriptPreviewContent" class="transcript-preview-content"></pre>
+          </div>
+        </div>
+
+        <div id="page-sessions" class="page">
+          <div class="section-row">
+            <span class="section-title">All Sessions</span>
+            <button class="add-session-btn" onclick="openModal('session')">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              >
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Log Session
+            </button>
+          </div>
+          <div class="sessions-grid"></div>
+        </div>
+
+        <div id="page-goals" class="page">
+          <div class="section-row">
+            <span class="section-title">My Goals</span>
+            <button class="add-session-btn" onclick="openModal('goal')">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              >
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Add Goal
+            </button>
+          </div>
+          <div class="goals-grid"></div>
+        </div>
+
+        <div id="page-achievements" class="page">
+          <div class="section-row">
+            <span class="section-title">Achievements</span>
+            <span class="pill pill-green">8 / 15 Unlocked</span>
+          </div>
+          <div class="achievements-grid">
+            <div class="ach-card">
+              <div
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  right: 0;
+                  height: 3px;
+                  background: linear-gradient(90deg, var(--orange), #f7c47a);
+                  border-radius: 20px 20px 0 0;
+                "
+              ></div>
+              <div class="ach-name">7-Day Streak</div>
+              <div class="ach-desc">Study every day for 7 days in a row</div>
+              <div class="ach-progress">
+                <div class="mini-bar">
+                  <div class="mini-bar-fill mini-bar-fill--orange" style="width: 71%"></div>
+                </div>
+                <div class="ach-progress-text">5 / 7 days</div>
+              </div>
+            </div>
+
+            <div class="ach-card">
+              <div
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  right: 0;
+                  height: 3px;
+                  background: linear-gradient(
+                    90deg,
+                    var(--purple-l),
+                    var(--purple-xl)
+                  );
+                  border-radius: 20px 20px 0 0;
+                "
+              ></div>
+              <div class="ach-name">First Session</div>
+              <div class="ach-desc">Logged your very first study session</div>
+              <div class="ach-date">✅ Unlocked Apr 25, 2026</div>
+            </div>
+
+            <div class="ach-card">
+              <div
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  right: 0;
+                  height: 3px;
+                  background: linear-gradient(90deg, var(--blue), #7bd4f8);
+                  border-radius: 20px 20px 0 0;
+                "
+              ></div>
+              <div class="ach-name">Speed Learner</div>
+              <div class="ach-desc">Complete a 3-hour session in one day</div>
+              <div class="ach-date">✅ Unlocked Apr 27, 2026</div>
+            </div>
+
+            <div class="ach-card">
+              <div
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  right: 0;
+                  height: 3px;
+                  background: linear-gradient(90deg, var(--green), #97e8cc);
+                  border-radius: 20px 20px 0 0;
+                "
+              ></div>
+              <div class="ach-name">Goal Crusher</div>
+              <div class="ach-desc">
+                Hit your weekly study goal for the first time
+              </div>
+              <div class="ach-date">✅ Unlocked Apr 22, 2026</div>
+            </div>
+
+            <div class="ach-card">
+              <div
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  right: 0;
+                  height: 3px;
+                  background: linear-gradient(90deg, var(--teal), #97f5ee);
+                  border-radius: 20px 20px 0 0;
+                "
+              ></div>
+              <div class="ach-name">Multi-Subject</div>
+              <div class="ach-desc">Study 5 different subjects in one week</div>
+              <div class="ach-date">✅ Unlocked Apr 30, 2026</div>
+            </div>
+
+            <div class="ach-card">
+              <div
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  right: 0;
+                  height: 3px;
+                  background: linear-gradient(90deg, var(--red), #f08ba0);
+                  border-radius: 20px 20px 0 0;
+                "
+              ></div>
+              <div class="ach-name">Perfect Week</div>
+              <div class="ach-desc">Exceed your weekly goal by 10%</div>
+              <div style="margin-top: 8px">
+                <div class="mini-bar">
+                  <div
+                    class="mini-bar-fill"
+                    style="
+                      width: 62%;
+                      background: linear-gradient(90deg, var(--red), #f08ba0);
+                    "
+                  ></div>
+                </div>
+                <div
+                  style="
+                    font-size: 10.5px;
+                    color: var(--muted);
+                    margin-top: 4px;
+                  "
+                >
+                  12.5 / 22 hrs
+                </div>
+              </div>
+            </div>
+
+            <div class="ach-card locked">
+              <span class="ach-lock">🔒</span><span class="ach-emoji"></span>
+              <div class="ach-name">Night Owl</div>
+              <div class="ach-desc">
+                Study past 10 PM for 3 consecutive days
+              </div>
+              <div class="ach-date">Not yet unlocked</div>
+            </div>
+
+            <div class="ach-card locked">
+              <span class="ach-lock">🔒</span><span class="ach-emoji"></span>
+              <div class="ach-name">Rocket Start</div>
+              <div class="ach-desc">Log 50 total study hours in a month</div>
+              <div class="ach-progress">
+                <div class="mini-bar">
+                  <div class="mini-bar-fill mini-bar-fill--muted" style="width: 34%"></div>
+                </div>
+                <div class="ach-progress-text">17 / 50 hrs</div>
+              </div>
+            </div>
+
+            <div class="ach-card locked">
+              <span class="ach-lock">🔒</span><span class="ach-emoji"></span>
+              <div class="ach-name">Study King</div>
+              <div class="ach-desc">Maintain a 30-day streak</div>
+              <div class="ach-date">Not yet unlocked</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="page-reports" class="page">
+          <div class="section-row">
+            <span class="section-title">Analytics & Reports</span>
+            <span
+              class="link-btn"
+              onclick="downloadTranscript()"
+              style="cursor: pointer"
+              >Export Transcript ↓</span
+            >
+          </div>
+          <div class="reports-top">
+            <div class="card">
+              <div class="card-title">Hours by Subject — This Month</div>
+              <div class="bar-chart">
+                <div class="bar-row">
+                  <span class="bar-label">Programming</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-fill--blue" style="width: 80%"></div>
+                  </div>
+                  <span class="bar-val" style="color: var(--blue)">17h</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">English</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-fill--green" style="width: 52%"></div>
+                  </div>
+                  <span class="bar-val" style="color: var(--green)">11h</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Math</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-fill--purple" style="width: 40%"></div>
+                  </div>
+                  <span class="bar-val" style="color: var(--purple-xl)">8.5h</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Science</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-fill--red" style="width: 28%"></div>
+                  </div>
+                  <span class="bar-val" style="color: var(--red)">6h</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Filipino</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-fill--orange" style="width: 16%"></div>
+                  </div>
+                  <span class="bar-val" style="color: var(--orange)">3.5h</span>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Subject Split</div>
+              <div class="donut-wrap">
+                <svg width="110" height="110" viewBox="0 0 36 36">
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15.9"
+                    fill="none"
+                    stroke="rgba(255,255,255,.05)"
+                    stroke-width="3.8"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15.9"
+                    fill="none"
+                    stroke="var(--blue)"
+                    stroke-width="3.8"
+                    stroke-dasharray="36.8 63.2"
+                    stroke-dashoffset="25"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15.9"
+                    fill="none"
+                    stroke="var(--green)"
+                    stroke-width="3.8"
+                    stroke-dasharray="24 76"
+                    stroke-dashoffset="-11.8"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15.9"
+                    fill="none"
+                    stroke="var(--purple-l)"
+                    stroke-width="3.8"
+                    stroke-dasharray="18.5 81.5"
+                    stroke-dashoffset="-35.8"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15.9"
+                    fill="none"
+                    stroke="var(--red)"
+                    stroke-width="3.8"
+                    stroke-dasharray="13 87"
+                    stroke-dashoffset="-54.3"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15.9"
+                    fill="none"
+                    stroke="var(--orange)"
+                    stroke-width="3.8"
+                    stroke-dasharray="7.5 92.5"
+                    stroke-dashoffset="-67.3"
+                    stroke-linecap="round"
+                  />
+                  <text
+                    x="18"
+                    y="19.5"
+                    text-anchor="middle"
+                    font-size="5.5"
+                    font-weight="bold"
+                    fill="white"
+                    font-family="Sora,sans-serif"
+                  >
+                    46h
+                  </text>
+                </svg>
+                <div class="donut-legend">
+                  <div class="legend-row">
+                    <div
+                      class="legend-dot"
+                      style="background: var(--blue)"
+                    ></div>
+                    <span class="legend-name">Programming</span
+                    ><span class="legend-val" style="color: var(--blue)"
+                      >17h</span
+                    >
+                  </div>
+                  <div class="legend-row">
+                    <div
+                      class="legend-dot"
+                      style="background: var(--green)"
+                    ></div>
+                    <span class="legend-name">English</span
+                    ><span class="legend-val" style="color: var(--green)"
+                      >11h</span
+                    >
+                  </div>
+                  <div class="legend-row">
+                    <div
+                      class="legend-dot"
+                      style="background: var(--purple-l)"
+                    ></div>
+                    <span class="legend-name">Math</span
+                    ><span class="legend-val" style="color: var(--purple-xl)"
+                      >8.5h</span
+                    >
+                  </div>
+                  <div class="legend-row">
+                    <div
+                      class="legend-dot"
+                      style="background: var(--red)"
+                    ></div>
+                    <span class="legend-name">Science</span
+                    ><span class="legend-val" style="color: var(--red)"
+                      >6h</span
+                    >
+                  </div>
+                  <div class="legend-row">
+                    <div
+                      class="legend-dot"
+                      style="background: var(--orange)"
+                    ></div>
+                    <span class="legend-name">Filipino</span
+                    ><span class="legend-val" style="color: var(--orange)"
+                      >3.5h</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="reports-bottom">
+            <div class="insight-card">
+              <div
+                class="insight-icon"
+                style="background: var(--green-dim); color: var(--green)"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                  <polyline points="16 7 22 7 22 13" />
+                </svg>
+              </div>
+              <div class="insight-val" style="color: var(--green)">+24%</div>
+              <div class="insight-label">vs last week</div>
+              <div class="insight-change up">↑ Great improvement!</div>
+            </div>
+            <div class="insight-card">
+              <div
+                class="insight-icon"
+                style="background: var(--blue-dim); color: var(--blue)"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div class="insight-val" style="color: var(--blue)">2.4h</div>
+              <div class="insight-label">Avg session length</div>
+              <div class="insight-change up">↑ Up from 1.9h</div>
+            </div>
+            <div class="insight-card">
+              <div
+                class="insight-icon"
+                style="background: var(--orange-dim); color: var(--orange)"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M8.5 14.5A2.5 2.5 0 0 0 11 17c.55 0 1.05-.2 1.44-.52"
+                  />
+                  <path
+                    d="M12 22c4.97 0 9-4.03 9-9 0-2.87-1.35-5.43-3.45-7.07-.5-.39-1.25-.08-1.32.56-.12 1.09-.8 2.08-1.93 2.51C13.1 9.55 12 8.29 12 6.85V5.26a1 1 0 0 0-1.42-.91C8.19 5.38 6 8.37 6 12c0 2.34.9 4.47 2.36 6.06"
+                  />
+                </svg>
+              </div>
+              <div class="insight-val" style="color: var(--orange)">5 days</div>
+              <div class="insight-label">Current streak</div>
+              <div class="insight-change up">Keep it up!</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="page-notes" class="page">
+          <div class="section-row">
+            <span class="section-title">Study Notes</span>
+            <button class="add-session-btn" onclick="openModal('note')">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              >
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              New Note
+            </button>
+          </div>
+          <div class="notes-container">
+            <div class="notes-grid"></div>
+          </div>
+        </div>
+
+        <div id="page-transcript" class="page">
+          <div class="section-row">
+            <span class="section-title">Study Transcript</span>
+            <button class="add-session-btn" onclick="downloadTranscript()">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export as CSV
+            </button>
+          </div>
+          <div class="transcript-container" id="transcriptContainer">
+            <div class="card">
+              <div class="card-title">Summary</div>
+              <div class="transcript-summary" id="transcriptSummary">
+                <div class="summary-stat">
+                  <div class="summary-label">Total Hours</div>
+                  <div class="summary-value" id="summaryTotalHours">0h</div>
+                </div>
+                <div class="summary-stat">
+                  <div class="summary-label">Sessions</div>
+                  <div class="summary-value" id="summarySessions">0</div>
+                </div>
+                <div class="summary-stat">
+                  <div class="summary-label">Goals Created</div>
+                  <div class="summary-value" id="summaryGoals">0</div>
+                </div>
+                <div class="summary-stat">
+                  <div class="summary-label">Subjects</div>
+                  <div class="summary-value" id="summarySubjects">0</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">All Sessions</div>
+              <div class="transcript-sessions" id="transcriptSessions"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="page-subjects" class="page">
+          <div class="section-row">
+            <span class="section-title">My Subjects</span>
+            <button class="add-session-btn" onclick="openModal('subject')">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              >
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Add Subject
+            </button>
+          </div>
+          <div class="subjects-grid"></div>
+        </div>
+      </div>
+    </div>
+
+        <!-- MODALS -->
+        <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" id="modal-settings" style="display: none">
+        <div class="modal-title">⚙️ Settings</div>
+        <div class="form-field">
+          <label class="form-label">Study Goal (hours/week)</label>
+          <input
+            type="number"
+            class="form-input"
+            id="settingsGoalHours"
+            placeholder="20"
+            value="20"
+          />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Theme</label>
+          <select class="form-input" id="settingsTheme">
+            <option>Light</option>
+            <option>Dark</option>
+            <option>Auto</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Notifications</label>
+          <select class="form-input" id="settingsNotifications">
+            <option>Enabled</option>
+            <option>Disabled</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button class="btn-confirm" onclick="saveSettings()">
+            Save Settings
+          </button>
+        </div>
+      </div>
+      <div class="modal" id="modal-notifications" style="display: none">
+        <div class="modal-header">
+          <div class="modal-title">Notifications</div>
+          <span class="notif-count-badge" id="notifCountBadge">3 new</span>
+        </div>
+        <div class="notifications-list" id="notificationsList">
+          <div class="notification-item reminder">
+            <div class="notif-icon reminder-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="notif-content">
+              <div class="notif-title">Study reminder</div>
+              <div class="notif-message">
+                No study activity has been logged today. Open the session form to record your next study block.
+              </div>
+              <div class="notif-time">2 hours ago</div>
+            </div>
+            <div class="notif-actions">
+              <button class="notif-dismiss" onclick="dismissNotification(this)" title="Dismiss">
+                ✕
+              </button>
+            </div>
+          </div>
+          <div class="notification-item achievement">
+            <div class="notif-icon achievement-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <div class="notif-content">
+              <div class="notif-title">Weekly goal complete 🎉</div>
+              <div class="notif-message">
+                You have reached your weekly study target. Review your progress or set a new goal.
+              </div>
+              <div class="notif-time">1 day ago</div>
+            </div>
+            <div class="notif-actions">
+              <button class="notif-dismiss" onclick="dismissNotification(this)" title="Dismiss">
+                ✕
+              </button>
+            </div>
+          </div>
+          <div class="notification-item achievement">
+            <div class="notif-icon achievement-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <div class="notif-content">
+              <div class="notif-title">Achievement unlocked</div>
+              <div class="notif-message">
+                You have maintained a 5-day study streak. Keep the momentum going.
+              </div>
+              <div class="notif-time">3 days ago</div>
+            </div>
+            <div class="notif-actions">
+              <button class="notif-dismiss" onclick="dismissNotification(this)">
+                X
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal()">Close</button>
+          <button class="btn-confirm" onclick="clearAllNotifications()">
+            Clear All
+          </button>
+        </div>
+      </div>
+      <div class="modal" id="modal-session" style="display: none">
+        <div class="modal-title"> Log Study Session</div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Subject</label>
+            <select class="form-input">
+              <option> Programming</option>
+              <option> Math</option>
+              <option> English</option>
+              <option> Filipino</option>
+              <option> Science</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Duration</label>
+            <select class="form-input">
+              <option>10 minutes</option>
+              <option>15 minutes</option>
+              <option>30 minutes</option>
+              <option>1 hour</option>
+              <option>1.5 hours</option>
+              <option>2 hours</option>
+              <option>3 hours</option>
+              <option>4 hours</option>
+              <option>5 hours</option>
+              <option>6 hours</option>
+              <option>Custom</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Date</label>
+          <input type="date" class="form-input" value="2026-05-03" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Notes (optional)</label>
+          <textarea
+            class="form-input"
+            rows="3"
+            placeholder="What did you study? Any notes..."
+          ></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button
+            class="btn-confirm"
+            onclick="handleSessionForm()"
+          >
+            Log Session
+          </button>
+        </div>
+      </div>
+      <div class="modal" id="modal-goal" style="display: none">
+        <div class="modal-title"> Add New Goal</div>
+        <div class="form-field">
+          <label class="form-label">Goal Title</label>
+          <input
+            type="text"
+            class="form-input"
+            placeholder="e.g. Study 20 hrs this week"
+          />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Type</label>
+            <select class="form-input">
+              <option>Weekly Hours</option>
+              <option>Daily Streak</option>
+              <option>Monthly Hours</option>
+              <option>Grade Target</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Target</label>
+            <input type="number" class="form-input" placeholder="20" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Deadline</label>
+          <input type="date" class="form-input" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button class="btn-confirm" onclick="handleGoalForm()">Add Goal</button>
+        </div>
+      </div>
+      <div class="modal" id="modal-subject" style="display: none">
+        <div class="modal-title"> Add New Subject</div>
+        <div class="form-field">
+          <label class="form-label">Subject Name</label>
+          <input
+            type="text"
+            class="form-input"
+            placeholder="e.g., Advanced Physics"
+          />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Category</label>
+          <select class="form-input">
+            <option>College · Computer Science</option>
+            <option>College · Mathematics</option>
+            <option>College · English Literature</option>
+            <option>College · Filipino Studies</option>
+            <option>College · Biology</option>
+            <option>College · Chemistry</option>
+            <option>College · History</option>
+            <option>College · Business</option>
+            <option>College · Elective</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Monthly Goal (hours)</label>
+          <input type="number" class="form-input" placeholder="15" value="15" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button class="btn-confirm" onclick="handleSubjectForm()">Add Subject</button>
+        </div>
+      </div>
+      <div class="modal" id="modal-note" style="display: none">
+        <div class="modal-title">Add New Note</div>
+        <div class="form-field">
+          <label class="form-label">Subject</label>
+          <select class="form-input">
+            <option value="">Select a subject...</option>
+            <option>Programming</option>
+            <option>Math</option>
+            <option>English</option>
+            <option>Filipino</option>
+            <option>Science</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Note Title</label>
+          <input
+            type="text"
+            class="form-input"
+            placeholder="e.g., JavaScript Promises"
+          />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Priority</label>
+          <select class="form-input">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Note Content</label>
+          <textarea
+            class="form-input"
+            rows="5"
+            placeholder="Write your study notes here..."
+          ></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button class="btn-confirm" onclick="handleNoteForm()">Save Note</button>
+        </div>
+      </div>
+      <div class="modal" id="modal-transcript" style="display: none">
+        <div class="modal-title"> Study Transcript</div>
+        <div class="form-field">
+          <p style="color: var(--muted); font-size: 13px; line-height: 1.6">
+            Download a comprehensive CSV transcript of your study sessions,
+            goals, and subjects. This includes:
+          </p>
+          <ul
+            style="
+              margin: 10px 0;
+              padding-left: 20px;
+              color: var(--muted);
+              font-size: 13px;
+            "
+          >
+            <li>All study sessions with dates and notes</li>
+            <li>Goals and their progress</li>
+            <li>Subject information and grades</li>
+            <li>Summary statistics</li>
+          </ul>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal()">Close</button>
+          <button
+            class="btn-confirm"
+            onclick="
+              downloadTranscript();
+              closeModal();
+            "
+          >
+            Download CSV
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
